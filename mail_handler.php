@@ -1,4 +1,6 @@
 <?php 
+	require_once 'src/EmailHelper.php';
+
 	if(isset($_POST['submit'])){
 		$fname = $_POST['name'];	
 		$email = $_POST['email'];
@@ -6,11 +8,11 @@
 		$msg = $_POST['message'];
 
 		$to = 'tisaac071@gmail.com';
-		$message = "Name: ".$name."\n"."Email:	".$email."\n". "Wrote the following: "."\n\n".$msg;
-		$headers = "From: ".$email;
+		$message = EmailHelper::composeMessage($fname, $email, $msg);
+		$headers = EmailHelper::getHeaders($email);
 
 		if(mail($to, $subject, $message, $headers)){
-			echo "<h1>Sent Message Succesfully! Thank you"." ".$name.", We will contact you shortly!</h1>";
+			echo "<h1>Sent Message Succesfully! Thank you"." ".$fname.", We will contact you shortly!</h1>";
 			echo "<h2>Click <a href=\"http://friuganda.org/\">here</a> to go back to Family Rescue Initiatives</h2>";
 		}
 		else{
