@@ -2,11 +2,11 @@
 <html lang="en">
 
 <head>
-	<title>Tumusiime Isaac  Amooti</title>
+	<title><?= htmlspecialchars($data['site_title']) ?></title>
 	<!-- Meta Tags -->
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-	<meta name="keywords" content="Tumusiime Isaac, tumu-siime.Isaac, iTumusiime, mbarara university, information systems, mbarara university, uganda websites, softTech technologies, Isaac, mbarara, best website, personal websites, webdesigning in uganda" />
+	<meta name="keywords" content="<?= htmlspecialchars($data['meta_keywords']) ?>" />
 	<script type="application/x-javascript">
 		addEventListener("load", function () {
 			setTimeout(hideURLbar, 0);
@@ -56,7 +56,7 @@
 						<!-- Collect the nav links, forms, and other content for toggling -->
 						<div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
 							<ul class="nav navbar-nav">
-								<li><a class="active" href="index">Home</a></li>
+								<li><a class="active" href="index.php">Home</a></li>
 								<li><a class="scroll" href="#about">About</a></li>
 								<li><a class="scroll" href="#skills">Skills</a></li>
 								<li><a class="scroll" href="#portfolio">Gallery</a></li>
@@ -74,8 +74,8 @@
 			<!-- //header -->
 			<div class="banner-text-w3-agileits">
 				<h5>Hi, I'm</h5>
-				<h2><span>T</span>umusiime <span>I</span>saac</h2>
-				<p>Web Apps &amp; Graphic Designer</p>
+				<h2><?= htmlspecialchars($data['name']) ?></h2>
+				<p><?= htmlspecialchars($data['role']) ?></p>
 				<div class="botton">
 					<a href="#about" class="scroll">About me<span class="fa fa-caret-right"></span></a>
 				</div>
@@ -88,36 +88,23 @@
 		<div class="container">
 			<div class="tittle-agileinfo">
 				<div class="title-wthree">
-					<h5 class="title-w3"><span>01</span>About Me</h5>
+					<h5 class="title-w3"><span>01</span><?= htmlspecialchars($data['about']['title']) ?></h5>
 					<div class="clearfix"></div>
 				</div>
 				<div class="about-top">
-					<h3 class="subheading-agileits-w3layouts">This is my Biography</h3>
-					<p class="para-agileits-w3layouts">Am an IT student deicated to increasing my skills and experience in In web applications development and graphics design.</p>
+					<h3 class="subheading-agileits-w3layouts"><?= htmlspecialchars($data['about']['subtitle']) ?></h3>
+					<p class="para-agileits-w3layouts"><?= htmlspecialchars($data['about']['description']) ?></p>
 				</div>
 			</div>
 			<div class="col-md-4 about-left-agileits">
+				<?php foreach ($data['about']['services'] as $service): ?>
 				<div class="services-grids social">
-					<a class="fa fa-delicious" aria-hidden="true"></a>
-					<p class="para-agileits-w3layouts">Get the Logo or poster that you will love.</p>
+					<a class="fa <?= htmlspecialchars($service['icon']) ?>" aria-hidden="true"></a>
+					<p class="para-agileits-w3layouts"><?= htmlspecialchars($service['description']) ?></p>
 					<div class="clearfix"></div>
-					<h6>Logo &amp; Poster Design</h6>
+					<h6><?= htmlspecialchars($service['title']) ?></h6>
 				</div>
-				<div class="services-grids">
-					<a class="fa fa-globe" aria-hidden="true"></a>
-					<p class="para-agileits-w3layouts">You need to design a website or simple web system?.</p>
-					<h6>Website</h6>
-				</div>
-				<div class="services-grids">
-					<a class="fa fa-desktop" aria-hidden="true"></a>
-					<p class="para-agileits-w3layouts">photography from photo shoots, nature photos to ceremonial photos. These are taken according to your budget as the customer.</p>
-					<h6>Photography</h6>
-				</div>
-				<div class="services-grids">
-					<a class="fa fa-mobile" aria-hidden="true"></a>
-					<p class="para-agileits-w3layouts">Do you need Application in Android, Here I am to give you the best UI designs that suit your customer needs</p>
-					<h6>Applications</h6>
-				</div>
+				<?php endforeach; ?>
 				<div class="clearfix"></div>
 			</div>
 
@@ -125,17 +112,16 @@
 				<div class="about-border-w3ls">
 				</div>
 				<div class="person-info-agileits-w3layouts">
-					<p class="para-agileits-w3layouts"><span>Hi, I'm Tumusiime Isaac </span>A Passionate Android App Developer who is also good in Web Development, Video Editing &amp; Photo Editing. Delivering the best in video editing,photo editing and wordpress is is my motto. For hire
- .</p>
+					<p class="para-agileits-w3layouts"><span>Hi, I'm <?= htmlspecialchars($data['about']['details']['name']) ?> </span><?= htmlspecialchars($data['about']['description']) ?></p>
 					<ul>
-						<li><span>Name</span>: Tumusiime Isaac</li>
-						<li><span>Age</span>: 22 Years</li>
-						<li><span>Experience</span>: +2 Years(school hands on)</li>
-						<li><span>Email</span>: <a href="mailto:tisaac071@gmail.com">tisaac071@gmail.com</a></li>
-						<li><span>Phone</span>:+256 701920942</li>
-						<li><span>Website</span>: <a href="www.zarkmedia.ml">www.zarkmedia.ml</a></li>
-						<li><span>Address</span>: Mbarara university, Uganda</li>
-						<li><a href="#" class="botton-w3ls">Download CV</a>
+						<li><span>Name</span>: <?= htmlspecialchars($data['about']['details']['name']) ?></li>
+						<li><span>Age</span>: <?= htmlspecialchars($data['about']['details']['age']) ?></li>
+						<li><span>Experience</span>: <?= htmlspecialchars($data['about']['details']['experience']) ?></li>
+						<li><span>Email</span>: <a href="mailto:<?= htmlspecialchars($data['about']['details']['email']) ?>"><?= htmlspecialchars($data['about']['details']['email']) ?></a></li>
+						<li><span>Phone</span>:<?= htmlspecialchars($data['about']['details']['phone']) ?></li>
+						<li><span>Website</span>: <a href="<?= htmlspecialchars($data['about']['details']['website']) ?>"><?= htmlspecialchars($data['about']['details']['website']) ?></a></li>
+						<li><span>Address</span>: <?= htmlspecialchars($data['about']['details']['address']) ?></li>
+						<li><a href="<?= htmlspecialchars($data['about']['details']['cv_link']) ?>" class="botton-w3ls">Download CV</a>
 						</li>
 					</ul>
 					<div class="clearfix"></div>
@@ -163,28 +149,18 @@
 					<div class="clearfix"></div>
 				</div>
 				<div class="scrollbar agileits w3layouts" id="style-2">
+					<?php foreach ($data['education'] as $edu): ?>
 					<div class="activity-row agileits w3layouts">
 						<div class="activity-img agileits w3layouts">
-							<h6>2016-Present</h6>
+							<h6><?= htmlspecialchars($edu['years']) ?></h6>
 						</div>
 						<div class="activity-desc agileits w3layouts">
-							<h5>Mbarara University</h5>
-							<p class="para-agileits-w3layouts">Tumusiime Isaac is a Information Technology student at Mbarara university Of Science and Technology, Media personel at MUSTCU fellowship, Media personel at NassanMinistries(<a href="https://www.NassanMinistries.org">Daystar</a>), and President of Android SoftTech programming Club. Am in Final year of my programme.</p>
+							<h5><?= htmlspecialchars($edu['institution']) ?></h5>
+							<p class="para-agileits-w3layouts"><?= htmlspecialchars($edu['description']) ?></p>
 						</div>
 						<div class="clearfix"></div>
 					</div>
-					<div class="activity-row agileits w3layouts">
-						<div class="activity-img agileits w3layouts">
-							<h6>2014-2016</h6>
-						</div>
-						<div class="activity-desc agileits w3layouts">
-							<h5>Kyenjojo S.S.S</h5>
-							<p class="para-agileits-w3layouts">I studied my high school from Kyenjojo Secondary school in kyenjojo, uganda</p>
-						</div>
-						<div class="clearfix"></div>
-					</div>
-					
-					
+					<?php endforeach; ?>
 				</div>
 			</div>
 			<!-- //Scrolling-Articles -->
@@ -206,37 +182,18 @@
 					<div class="clearfix"></div>
 				</div>
 				<div class="scrollbar agileits w3layouts" id="style-1">
+					<?php foreach ($data['experience'] as $exp): ?>
 					<div class="activity-row agileits w3layouts">
 						<div class="activity-img agileits w3layouts">
-							<h6>2015-present</h6>
+							<h6><?= htmlspecialchars($exp['years']) ?></h6>
 						</div>
 						<div class="activity-desc agileits w3layouts">
-							<h5>Tugume Photography Studio</h5>
-							<p class="para-agileits-w3layouts">I have worked with with this studio in photography and editing to produce the best services for the customers.</p>
+							<h5><?= htmlspecialchars($exp['company']) ?></h5>
+							<p class="para-agileits-w3layouts"><?= htmlspecialchars($exp['description']) ?></p>
 						</div>
 						<div class="clearfix"></div>
 					</div>
-					<div class="activity-row agileits w3layouts">
-						<div class="activity-img agileits w3layouts">
-							<h6>2017-present</h6>
-						</div>
-						<div class="activity-desc agileits w3layouts">
-							<h5>Android SoftTech</h5>
-							<p class="para-agileits-w3layouts">Android sofTech is a programming group at Mbarara University of Science and Technology, and it focuses on producing android products for users that will solve future problems. Am the current president of the Club.</p>
-						</div>
-						<div class="clearfix"></div>
-					</div>
-					<div class="activity-row agileits w3layouts">
-						<div class="activity-img agileits w3layouts">
-							<h6>2016-present</h6>
-						</div>
-						<div class="activity-desc agileits w3layouts">
-							<h5>MUST programming Club</h5>
-							<p class="para-agileits-w3layouts">This club focuses on teaching the students programming skills in faculity of Computing. Have been part of this while working on different projects</p>
-						</div>
-						<div class="clearfix"></div>
-					</div>
-					
+					<?php endforeach; ?>
 				</div>
 			</div>
 			<!-- //Scrolling-Articles -->
@@ -250,7 +207,7 @@
 		<div class="container">
 			<div class="col-md-6 awards-agileits-w3layouts">
 				<div class="title-wthree">
-					<h5 class="title-w3"><span>04</span>Awards &amp; Competition</h5>
+					<h5 class="title-w3"><span>04</span>My Gallery</h5>
 					<div class="clearfix"></div>
 				</div>
 				<div class="w3_agileits_services_grids">
@@ -298,30 +255,12 @@
 					<h5 class="title-w3"><span>05</span>Graphic Skills</h5>
 					<div class="clearfix"></div>
 				</div>
+				<?php foreach ($data['skills'] as $skill): ?>
 				<div class="skill-main-agileits">
-					<p class="p1">95%</p>
-					<h4>Adobe Photoshop</h4>
+					<p class="p1"><?= htmlspecialchars($skill['percentage']) ?>%</p>
+					<h4><?= htmlspecialchars($skill['name']) ?></h4>
 				</div>
-				<div class="skill-main-agileits">
-					<p class="p2">80%</p>
-					<h4>Adobe Illustrator</h4>
-				</div>
-				<div class="skill-main-agileits">
-					<p class="p3">60%</p>
-					<h4>Adobe InDesign</h4>
-				</div>
-				<div class="skill-main-agileits">
-					<p class="p4">82%</p>
-					<h4>Video editing</h4>
-				</div>
-				<div class="skill-main-agileits">
-					<p class="p5">35%</p>
-					<h4>Animation design</h4>
-				</div>
-				<div class="skill-main-agileits">
-					<p class="p6">93%</p>
-					<h4>Photography</h4>
-				</div>
+				<?php endforeach; ?>
 			</div>
 		</div>
 	</div>
@@ -334,26 +273,16 @@
 					<h5 class="title-w3">Language Skills</h5>
 					<div class="clearfix"></div>
 				</div>
-				<p class="para-agileits-w3layouts">Besides English,I speak a variety of Bantu Languages like Luganda, Runyankole, Rutooro, Runyoro among others</p>
+				<p class="para-agileits-w3layouts">I speak a variety of languages.</p>
 			</div>
 			<div class="col-md-6 w3l_about_bottom_grid_right bar-grids">
-				<h6>English<span> 100% </span></h6>
+				<?php foreach ($data['languages'] as $lang): ?>
+				<h6><?= htmlspecialchars($lang['name']) ?><span> <?= htmlspecialchars($lang['percentage']) ?>% </span></h6>
 				<div class="progress">
-					<div class="progress-bar progress-bar-striped active" style="width: 100%">
+					<div class="progress-bar progress-bar-striped active" style="width: <?= htmlspecialchars($lang['percentage']) ?>%">
 					</div>
 				</div>
-				<div class="mid-bar">
-					<h6>Rutooro<span> 100% </span></h6>
-					<div class="progress">
-						<div class="progress-bar progress-bar-striped active" style="width: 100%">
-						</div>
-					</div>
-				</div>
-				<h6>Luganda<span>60% </span></h6>
-				<div class="progress">
-					<div class="progress-bar progress-bar-striped active" style="width: 60%">
-					</div>
-				</div>
+				<?php endforeach; ?>
 			</div>
 			<div class="clearfix"> </div>
 		</div>
@@ -367,75 +296,17 @@
 				<div class="clearfix"></div>
 			</div>
 			<div class="w3ls_gallery_grids">
+				<?php foreach ($data['gallery'] as $item): ?>
 				<div class="col-md-4 w3_agile_gallery_grid">
 					<div class="agile_gallery_grid">
-						<a title="Donec sapien massa, placerat ac sodales ac, feugiat quis est." href="images/1.JPG">
+						<a title="<?= htmlspecialchars($item['title']) ?>" href="<?= htmlspecialchars($item['image']) ?>">
 							<div class="agile_gallery_grid1">
-								<img src="images/1.JPG" alt=" " class="img-responsive" />
-							</div>
-						</a>
-					</div>
-					<div class="agile_gallery_grid">
-						<a title="Donec sapien massa, placerat ac sodales ac, feugiat quis est." href="images/2.JPG">
-							<div class="agile_gallery_grid1">
-								<img src="images/2.JPG" alt=" " class="img-responsive" />
-							</div>
-						</a>
-					</div>
-					<div class="agile_gallery_grid">
-						<a title="Donec sapien massa, placerat ac sodales ac, feugiat quis est." href="images/3.JPG">
-							<div class="agile_gallery_grid1">
-								<img src="images/3.JPG" alt=" " class="img-responsive" />
+								<img src="<?= htmlspecialchars($item['image']) ?>" alt=" " class="img-responsive" />
 							</div>
 						</a>
 					</div>
 				</div>
-				<div class="col-md-4 w3_agile_gallery_grid">
-					<div class="agile_gallery_grid">
-						<a title="Donec sapien massa, placerat ac sodales ac, feugiat quis est." href="images/4.JPG">
-							<div class="agile_gallery_grid1">
-								<img src="images/4.JPG" alt=" " class="img-responsive" />
-							</div>
-						</a>
-					</div>
-					<div class="agile_gallery_grid">
-						<a title="Donec sapien massa, placerat ac sodales ac, feugiat quis est." href="images/5.JPG">
-							<div class="agile_gallery_grid1">
-								<img src="images/5.JPG" alt=" " class="img-responsive" />
-							</div>
-						</a>
-					</div>
-					<div class="agile_gallery_grid">
-						<a title="Donec sapien massa, placerat ac sodales ac, feugiat quis est." href="images/6.JPG">
-							<div class="agile_gallery_grid1">
-								<img src="images/6.JPG" alt=" " class="img-responsive" />
-							</div>
-						</a>
-					</div>
-				</div>
-				<div class="col-md-4 w3_agile_gallery_grid">
-					<div class="agile_gallery_grid">
-						<a title="Donec sapien massa, placerat ac sodales ac, feugiat quis est." href="images/7.JPG">
-							<div class="agile_gallery_grid1">
-								<img src="images/7.JPG" alt=" " class="img-responsive" />
-							</div>
-						</a>
-					</div>
-					<div class="agile_gallery_grid">
-						<a title="Donec sapien massa, placerat ac sodales ac, feugiat quis est." href="images/8.JPG">
-							<div class="agile_gallery_grid1">
-								<img src="images/8.JPG" alt=" " class="img-responsive" />
-							</div>
-						</a>
-					</div>
-					<div class="agile_gallery_grid">
-						<a title="Donec sapien massa, placerat ac sodales ac, feugiat quis est." href="images/9.JPG">
-							<div class="agile_gallery_grid1">
-								<img src="images/9.JPG" alt=" " class="img-responsive" />
-							</div>
-						</a>
-					</div>
-				</div>
+				<?php endforeach; ?>
 				<div class="clearfix"></div>
 			</div>
 		</div>
@@ -454,18 +325,18 @@
 				</div>
 				<div class="address-w3layouts">
 					<p class="para-agileits-w3layouts">You are free to contact me at any time</p>
-					<h4><a href="mailto:info@example.com">info@zarkmedia.ml</a></h4>
-					<h6>+256 701920942</h6>
-					<p class="para-agileits-w3layouts">Mbarara - Town, Mbarara, Uganda</p>
+					<h4><a href="mailto:<?= htmlspecialchars($data['contact']['email']) ?>"><?= htmlspecialchars($data['contact']['email']) ?></a></h4>
+					<h6><?= htmlspecialchars($data['contact']['phone']) ?></h6>
+					<p class="para-agileits-w3layouts"><?= htmlspecialchars($data['contact']['address']) ?></p>
 				</div>
 				<div class="botttom-nav-agileits">
 					<div class="w3l-social">
 						<ul>
-							<li><a href="https://www.facebook.com/tumusiime.isaac.1" class="fa fa-facebook"></a></li>
-							<li><a href="https://twitter.com/tumusiime_isaac" class="fa fa-twitter"></a></li>
-							<li><a href="https://plus.google.com/100364084472415284352" class="fa fa-google-plus"></a></li>
-							<li><a href="https://www.instagram.com/isaac_amooti/" class="fa fa-instagram"></a></li>
-							<li><a href="https://www.linkedin.com/in/isaac-tumusiime-582661112/" class="fa fa-linkedin"></a></li>
+							<li><a href="<?= htmlspecialchars($data['social_links']['facebook']) ?>" class="fa fa-facebook"></a></li>
+							<li><a href="<?= htmlspecialchars($data['social_links']['twitter']) ?>" class="fa fa-twitter"></a></li>
+							<li><a href="<?= htmlspecialchars($data['social_links']['google_plus']) ?>" class="fa fa-google-plus"></a></li>
+							<li><a href="<?= htmlspecialchars($data['social_links']['instagram']) ?>" class="fa fa-instagram"></a></li>
+							<li><a href="<?= htmlspecialchars($data['social_links']['linkedin']) ?>" class="fa fa-linkedin"></a></li>
 						</ul>
 					</div>
 				</div>
@@ -477,7 +348,10 @@
 			<div class="container">
 				<div class="col-md-6 contact-form agile_inner_grids">
 					<h5 class="title-w3">Talk to Me</h5>
-					<form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>" method="post">
+					<?php if (isset($success_message)): ?>
+						<div class="alert alert-success"><?= htmlspecialchars($success_message) ?></div>
+					<?php endif; ?>
+					<form action="index.php" method="post">
 						<div class="fields-grid">
 							<div class="styled-input">
 								<input type="text" name="name" placeholder="Name" required="">
@@ -497,7 +371,7 @@
 					</form>
 				</div>
 				<div class="col-md-6 map-w3-agileits">
-					<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d241.1575896841241!2d30.656654475531298!3d-0.6184764576073383!2m3!1f0!2f39.08101171078969!3f0!3m2!1i1024!2i768!4f35!5e1!3m2!1sen!2sug!4v1539611421017" width="600" height="450" frameborder="0" style="border:0" allowfullscreen></iframe>
+					<iframe src="<?= htmlspecialchars($data['contact']['map_url']) ?>" width="600" height="450" frameborder="0" style="border:0" allowfullscreen></iframe>
 				</div>
 				<div class="clearfix"> </div>
 			</div>
@@ -507,7 +381,7 @@
 	<!-- Footer -->
 	<div class="copyright-wthree">
 		<div class="container">
-			<p>&copy; <?php echo date("Y");?> Tumusiime Isaac . All Rights Reserved</p>
+			<p>&copy; <?php echo date("Y");?> <?= htmlspecialchars($data['name']) ?>. All Rights Reserved</p>
 		</div>
 	</div>
 	<!-- //Footer -->
